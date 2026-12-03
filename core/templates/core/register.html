@@ -9,7 +9,7 @@
         <form method="post">
           {% csrf_token %}
           {% include 'core/_form_fields.html' %}
-          <button type="submit" class="btn btn-primary w-100">Register</button>
+          <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-semibold shadow-sm w-100"><i class="bi bi-person-plus-fill me-1"></i> Create my account</button>
         </form>
         <p class="text-center mt-3 mb-0">Already registered? <a href="{% url 'login' %}">Login</a></p>
       </div>
