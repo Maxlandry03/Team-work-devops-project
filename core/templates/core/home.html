@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Home - FindIt & NeedIt{% endblock %}
+{% block content %}
+
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+  <h1 class="display-5 fw-bold">Lost something? Need something?</h1>
+  <p class="lead text-muted">One trusted community space to recover lost items, find scarce goods,
+     reach local service providers and help each other.</p>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-md-6 col-lg-3">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body text-center">
+        <i class="bi bi-box-seam display-5 text-primary"></i>
+        <h5 class="card-title mt-3">Lost & Found</h5>
+        <p class="card-text text-muted">Report or find lost items, pets and documents.</p>
+        <a href="/lost/" class="btn btn-outline-primary btn-sm">Open</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body text-center">
+        <i class="bi bi-cart-check display-5 text-success"></i>
+        <h5 class="card-title mt-3">Community Needs</h5>
+        <p class="card-text text-muted">Ask for scarce items like gas bottles or spare parts.</p>
+        <a href="/needs/" class="btn btn-outline-success btn-sm">Open</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body text-center">
+        <i class="bi bi-tools display-5 text-warning"></i>
+        <h5 class="card-title mt-3">Local Services</h5>
+        <p class="card-text text-muted">Find plumbers, electricians, mechanics and more.</p>
+        <a href="/services/" class="btn btn-outline-warning btn-sm">Open</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body text-center">
+        <i class="bi bi-people display-5 text-danger"></i>
+        <h5 class="card-title mt-3">Community</h5>
+        <p class="card-text text-muted">Request or offer help, and read local announcements.</p>
+        <a href="/community/" class="btn btn-outline-danger btn-sm">Open</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 class="text-center mb-4">How it works</h3>
+<div class="row text-center g-4">
+  <div class="col-md-4">
+    <i class="bi bi-person-plus fs-1 text-primary"></i>
+    <h6 class="mt-2">1. Create an account</h6>
+    <p class="text-muted small">Sign up with your town and phone number.</p>
+  </div>
+  <div class="col-md-4">
+    <i class="bi bi-megaphone fs-1 text-primary"></i>
+    <h6 class="mt-2">2. Post or search</h6>
+    <p class="text-muted small">Report a loss, post a need, or browse what others shared.</p>
+  </div>
+  <div class="col-md-4">
+    <i class="bi bi-chat-dots fs-1 text-primary"></i>
+    <h6 class="mt-2">3. Connect</h6>
+    <p class="text-muted small">Contact the person directly and solve it together.</p>
+  </div>
+</div>
+
+<!-- community latest announcements widget (Member D, task D4) -->
+
+{% endblock %}
