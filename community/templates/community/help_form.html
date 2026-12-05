@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">New help post</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Publish</button>
+  <a class="btn btn-link" href="{% url 'community:help_list' %}">Cancel</a>
+</form>
+{% endblock %}
