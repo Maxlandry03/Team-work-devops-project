@@ -5,3 +5,12 @@ exclude =
     .git,
     __pycache__,
     */migrations/*
+# The app starter files still hold the unused imports from `startapp`.
+# Their owners fill them in on feature branches, so the imports are kept
+# for now to avoid merge conflicts. Remove an app's line once its files are used.
+per-file-ignores =
+    community/admin.py,community/models.py,community/tests.py,community/urls.py,community/views.py: F401
+    core/admin.py,core/models.py,core/tests.py,core/urls.py,core/views.py: F401
+    lostfound/admin.py,lostfound/models.py,lostfound/tests.py,lostfound/urls.py,lostfound/views.py: F401
+    needs/admin.py,needs/models.py,needs/tests.py,needs/urls.py,needs/views.py: F401
+    services/admin.py,services/models.py,services/tests.py,services/urls.py,services/views.py: F401
