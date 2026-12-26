@@ -1,0 +1,92 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Local Services{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Find Local Services</h2>
+            <p class="text-muted">Discover trusted service providers in your town.</p>
+        </div>
+
+        <a href="{% url 'services:provider_create' %}" class="btn btn-primary">
+            Register as Provider
+        </a>
+    </div>
+
+    <form method="GET" class="card card-body mb-4">
+        <div class="row g-3">
+            <div class="col-md-5">
+                <label for="category" class="form-label">Category</label>
+                <select name="category" id="category" class="form-select">
+                    <option value="">All categories</option>
+                    {% for value, label in categories %}
+                        <option value="{{ value }}"
+                            {% if selected_category == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-5">
+                <label for="town" class="form-label">Town</label>
+                <input type="text" name="town" id="town"
+                       class="form-control"
+                       placeholder="Enter town"
+                       value="{{ selected_town }}">
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">
+                    Filter
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <div class="row g-3">
+        {% for provider in providers %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ provider.name }}</h5>
+
+                        <p class="text-muted mb-2">
+                            {{ provider.get_category_display }}
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Town:</strong> {{ provider.town }}
+                        </p>
+
+                        <p class="mb-3">
+                            <strong>Average rating:</strong>
+                            {% if provider.average_rating %}
+                                {{ provider.average_rating|floatformat:1 }}/5
+                            {% else %}
+                                No ratings yet
+                            {% endif %}
+                        </p>
+
+                        <a href="{% url 'services:provider_detail' provider.pk %}"
+                           class="btn btn-outline-primary">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No service providers found. Try changing your filters.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register as a Service Provider{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <h2 class="mb-2">Register as a Service Provider</h2>
+                    <p class="text-muted mb-4">
+                        Tell the community about the services you offer.
+                    </p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <div class="d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary">
+                                Register
+                            </button>
+
+                            <a href="{% url 'services:provider_list' %}"
+                               class="btn btn-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
